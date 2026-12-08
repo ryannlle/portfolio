@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "framer-motion";
-import { useRef, ReactNode } from "react";
+import { CSSProperties, ReactNode, useRef } from "react";
+import { useInView } from "@/hooks/useInView";
 
 interface FadeInProps {
   children: ReactNode;
@@ -10,37 +10,24 @@ interface FadeInProps {
 }
 
 /**
- * Fades its children in once they scroll into view.
+ * Fades and lifts its children in once they scroll into view. Pure CSS
+ * transition (see .fade-in in globals.css) toggled by data-shown.
  *
- * The server and the client must render the same element: the server can't
- * know the visitor's motion preference, so it always emits the hidden initial
- * state. An earlier version swapped to a plain <div> on the client when reduced
- * motion was on; React kept the server's inline `opacity: 0`, and every section
- * stayed invisible for those visitors. Now reduced motion only changes the
- * animation (no slide, no delay, instant), never the element.
+ * Server and client render identical markup (data-shown="false"), so
+ * hydration can't leave anything hidden. Reduced motion and no-JS are handled
+ * in CSS: content is simply visible.
  */
-export default function FadeIn({
-  children,
-  delay = 0,
-  className = "",
-}: FadeInProps) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-40px" });
-  const reduced = useReducedMotion();
-
+export default function FadeIn({ children, delay = 0, className = "" }: FadeInProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const shown = useInView(ref);
   return (
-    <motion.div
+    <div
       ref={ref}
-      initial={{ opacity: 0, y: 16 }}
-      animate={reduced || isInView ? { opacity: 1, y: 0 } : undefined}
-      transition={
-        reduced
-          ? { duration: 0 }
-          : { duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }
-      }
-      className={className}
+      data-shown={shown}
+      className={`fade-in ${className}`}
+      style={{ "--fade-delay": `${delay}s` } as CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

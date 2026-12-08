@@ -1,20 +1,32 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Design tokens. Light, editorial base; colour comes only from "flashes".
+   Contrast (WCAG AA) checked: ink 19.4:1, muted 7.4:1, subtle 4.8:1,
+   accent 6.0:1 on white; ink on cta 12.4:1.
+   ========================================================================== */
 @theme inline {
-  --color-background: #000000;
-  --color-panel: #08090b;
-  --color-foreground: #f5f6f7;
-  --color-muted: #9aa1ab;
-  --color-accent: #9db8cf;
-  --color-card: #0a0b0d;
-  --color-card-border: #1a1c1f;
+  --color-background: #ffffff;
+  --color-surface: #f6f7f9;
+  --color-foreground: #0b0d12; /* ink: headings, primary text */
+  --color-muted: #4f5665; /* body copy */
+  --color-subtle: #6b7280; /* captions, meta; smallest allowed text colour */
+  --color-line: #e6e8ec; /* hairlines, card borders */
+  --color-accent: #0a6e78; /* links and inline emphasis */
+  --color-cta: #2ee6d6; /* primary button fill, always with ink text */
+  --color-cta-hover: #1fd3c4;
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display-face);
+
+  --shadow-card: 0 1px 2px rgba(11, 13, 18, 0.04), 0 8px 24px -12px rgba(11, 13, 18, 0.1);
+  --shadow-lift: 0 2px 4px rgba(11, 13, 18, 0.04), 0 24px 48px -20px rgba(11, 13, 18, 0.22);
 }
 
 html {
   scroll-behavior: smooth;
-  /* fixed navbar is 64px; keep anchored headings clear of it */
+  /* sticky navbar is 64px; keep anchored headings clear of it */
   scroll-padding-top: 5.5rem;
 }
 
@@ -23,69 +35,199 @@ body {
   color: var(--color-foreground);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: rgba(157, 184, 207, 0.28);
+  background: rgba(46, 230, 214, 0.35);
 }
 
-/* Brushed-metal text: white sheen falling to steel and back. */
-.text-chrome {
-  color: #eef2f6; /* fallback if background-clip:text is unsupported */
-  background-image: linear-gradient(
-    177deg,
-    #ffffff 0%,
-    #eef2f6 32%,
-    #a7b2be 68%,
-    #eef2f6 100%
+/* ==========================================================================
+   Colour flashes. Each is a layered mesh of radial gradients; projects pick
+   one via `flash` in content/projects.ts. Use them on art panels, stripes and
+   the hero/contact washes only, never on text or body backgrounds.
+   ========================================================================== */
+.flash-sunrise {
+  background:
+    radial-gradient(60% 70% at 15% 20%, #ffd166 0%, transparent 60%),
+    radial-gradient(55% 60% at 85% 25%, #ff5fa2 0%, transparent 62%),
+    radial-gradient(70% 70% at 60% 95%, #7b61ff 0%, transparent 65%),
+    linear-gradient(135deg, #ff7a59, #ff5fa2);
+}
+.flash-lagoon {
+  background:
+    radial-gradient(60% 70% at 20% 15%, #c8f169 0%, transparent 60%),
+    radial-gradient(60% 70% at 90% 30%, #2ee6d6 0%, transparent 62%),
+    radial-gradient(70% 80% at 40% 100%, #3b82f6 0%, transparent 65%),
+    linear-gradient(135deg, #2ee6d6, #3b82f6);
+}
+.flash-orchid {
+  background:
+    radial-gradient(60% 70% at 80% 15%, #ff9ad5 0%, transparent 60%),
+    radial-gradient(60% 70% at 10% 80%, #7b61ff 0%, transparent 62%),
+    linear-gradient(135deg, #a78bfa, #ff5fa2);
+}
+.flash-citrus {
+  background:
+    radial-gradient(60% 70% at 20% 20%, #fff07a 0%, transparent 60%),
+    radial-gradient(60% 70% at 85% 80%, #ff7a59 0%, transparent 62%),
+    linear-gradient(135deg, #ffd166, #ff9f43);
+}
+.flash-tide {
+  background:
+    radial-gradient(60% 70% at 85% 20%, #2ee6d6 0%, transparent 60%),
+    radial-gradient(60% 70% at 15% 85%, #7b61ff 0%, transparent 62%),
+    linear-gradient(135deg, #3b82f6, #2ee6d6);
+}
+.flash-ember {
+  background:
+    radial-gradient(60% 70% at 20% 15%, #ffd166 0%, transparent 60%),
+    radial-gradient(60% 70% at 90% 90%, #7b61ff 0%, transparent 62%),
+    linear-gradient(135deg, #ff5f6d, #ff7a59);
+}
+
+/* Cursor glow colours: registered so they can transition between sections. */
+@property --glow-a {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: rgba(255, 154, 213, 0.55);
+}
+@property --glow-b {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: rgba(196, 181, 253, 0.45);
+}
+@property --glow-c {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: rgba(46, 230, 214, 0.3);
+}
+.cursor-glow {
+  background: radial-gradient(
+    circle,
+    var(--glow-a) 0%,
+    var(--glow-b) 38%,
+    var(--glow-c) 60%,
+    transparent 74%
   );
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  transition:
+    --glow-a 0.9s ease,
+    --glow-b 0.9s ease,
+    --glow-c 0.9s ease,
+    opacity 0.5s ease;
 }
 
-@media (forced-colors: active) {
-  .text-chrome {
-    -webkit-text-fill-color: CanvasText;
-    color: CanvasText;
+/* Soft pastel wash behind the hero and contact panels. Its base is partly
+   transparent so the cursor glow (behind the page) shows through it. */
+.wash {
+  background:
+    radial-gradient(45% 60% at 8% 10%, rgba(255, 154, 213, 0.55) 0%, transparent 70%),
+    radial-gradient(40% 55% at 45% 0%, rgba(196, 181, 253, 0.5) 0%, transparent 70%),
+    radial-gradient(55% 60% at 20% 100%, rgba(46, 230, 214, 0.38) 0%, transparent 70%),
+    radial-gradient(45% 60% at 100% 100%, rgba(255, 209, 102, 0.35) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(253, 247, 251, 0.6) 0%, rgba(244, 247, 253, 0.6) 60%, rgba(239, 250, 249, 0.6) 100%);
+}
+
+/* Film grain over gradients so they read as printed, not as flat CSS. */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Scroll fade-in (components/FadeIn.tsx). */
+.fade-in {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--fade-delay, 0s);
+}
+.fade-in[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+@media (scripting: none) {
+  .fade-in {
+    opacity: 1;
+    transform: none;
   }
 }
 
-/* Hero name: a slow light sweep across brushed metal. Kept in CSS (not an
-   inline style keyed off useReducedMotion) so server and client markup match;
-   the reduced-motion rule below stops the sweep. */
-.text-sheen {
-  color: #eef2f6;
-  background-image: linear-gradient(100deg, #ffffff, #dbe6f0, #9fb1c2, #ffffff, #cddff0);
-  background-size: 300% 100%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: gradient-shift 7s ease infinite;
-}
-
-@media (forced-colors: active) {
-  .text-sheen {
-    -webkit-text-fill-color: CanvasText;
-    color: CanvasText;
-  }
-}
-
-@keyframes gradient-shift {
-  0% {
-    background-position: 0% 50%;
+/* Gentle drift for hero tiles. Staggered with inline animation-delay. */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    background-position: 100% 50%;
+    transform: translate3d(0, -8px, 0);
   }
+}
+.drift {
+  animation: drift 7s ease-in-out infinite;
+}
+
+/* Detection boxes draw in when their card is visible (see DetectionMock). */
+@keyframes box-in {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+/* @utility (not a plain class) so variants like group-data-[shown=true]: work */
+@utility box-in {
+  animation: box-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@utility bar-grow {
+  transform-origin: left center;
+  animation: bar-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pulse-dot {
+  0%,
   100% {
-    background-position: 0% 50%;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
   }
+  50% {
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 2.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .fade-in {
+    opacity: 1;
+    transform: none;
   }
   *,
   *::before,

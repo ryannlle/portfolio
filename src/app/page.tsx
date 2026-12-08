@@ -1,24 +1,24 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
+import Experience from "@/components/Experience";
+import About from "@/components/About";
 import Skills from "@/components/Skills";
-import Certifications from "@/components/Certifications";
 import Contact from "@/components/Contact";
-import PageTransition from "@/components/PageTransition";
 
+/* Recruiter-first order: proof (hero) → work → experience → about → skills → contact. */
 export default function Home() {
   return (
-    <PageTransition>
+    <>
       <Navbar />
-      <Hero />
-      <About />
-      <Experience />
-      <Projects />
-      <Skills />
-      <Certifications />
-      <Contact />
-    </PageTransition>
+      <main id="main" className="relative z-[1]">
+        <Hero />
+        <Projects />
+        <Experience />
+        <About />
+        <Skills />
+        <Contact />
+      </main>
+    </>
   );
 }
