@@ -26,12 +26,11 @@ export const overview = {
   },
   now: [
     { role: "Research Assistant & Lab Coordinator", org: "AI4Business Lab, SDSU" },
-    { role: "Data engineering & evaluation lead", org: "What Can I Cook?, multimodal ML" },
     { role: "Secretary", org: "AI For All, SDSU" },
   ],
   previously: [
-    { role: "Applied Machine Learning Intern", org: "Realty Income · Summer 2026" },
-    { role: "Business Data Solutions Architect Intern", org: "SWCA · Summer 2025" },
+    { role: "Applied Machine Learning Intern", org: "Realty Income · Jun – Aug 2026" },
+    { role: "Business Data Solutions Architect Intern", org: "SWCA · Jun – Aug 2025" },
   ],
 };
 

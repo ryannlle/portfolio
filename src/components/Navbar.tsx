@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { nav, site } from "@/content/site";
+
+// "Get in touch" already goes to #contact, so the desktop link row skips it.
+const primaryNav = nav.filter((l) => l.href !== "#contact");
 import Button from "./Button";
 import { ArrowUpRight } from "./Icons";
 
@@ -9,6 +12,40 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState<string>("");
+  const [hovered, setHovered] = useState<string | null>(null);
+  const linksRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+
+  // One pill slides to the hovered/focused link, and rests on the section
+  // you're reading when the pointer leaves. No second indicator. Positioned
+  // directly on the DOM node (it's a measurement, not render state).
+  const target = hovered ?? active;
+  const measure = useCallback(() => {
+    const pillEl = pillRef.current;
+    if (!pillEl) return;
+    const el = linksRef.current?.querySelector<HTMLElement>(`[data-id="${target}"]`);
+    if (!el) {
+      // Keep the last position and fade out, so it doesn't fly in from the edge next time.
+      pillEl.style.opacity = "0";
+      return;
+    }
+    pillEl.style.width = `${el.offsetWidth}px`;
+    pillEl.style.transform = `translateX(${el.offsetLeft}px)`;
+    pillEl.style.opacity = "1";
+  }, [target]);
+  useLayoutEffect(measure, [measure]);
+  useEffect(() => {
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [measure]);
+
+  // Escape closes the mobile menu.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   // Scroll spy: mark the nav link of the section in the middle of the viewport.
   useEffect(() => {
@@ -52,25 +89,33 @@ export default function Navbar() {
           {site.name}
         </a>
 
-        <div className="hidden items-center gap-1 rounded-full p-1 md:flex">
-          {nav.map((l) => {
-            const isActive = active === l.href.slice(1);
+        <div
+          ref={linksRef}
+          onMouseLeave={() => setHovered(null)}
+          className="relative hidden items-center gap-1 md:flex"
+        >
+          <span
+            ref={pillRef}
+            aria-hidden
+            className="absolute left-0 top-0 h-full rounded-full bg-foreground/[0.07] opacity-0 transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          />
+          {primaryNav.map((l) => {
+            const id = l.href.slice(1);
+            const isActive = active === id;
             return (
               <a
                 key={l.href}
                 href={l.href}
+                data-id={id}
+                onMouseEnter={() => setHovered(id)}
+                onFocus={() => setHovered(id)}
+                onBlur={() => setHovered(null)}
                 aria-current={isActive ? "true" : undefined}
-                className={`group relative rounded-full px-4 py-2 text-[15px] transition-colors duration-200 hover:bg-surface hover:text-foreground focus-visible:bg-surface focus-visible:text-foreground focus-visible:outline-none ${
-                  isActive ? "text-foreground" : "text-muted"
+                className={`relative rounded-full px-4 py-2 text-[15px] transition-colors duration-200 hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40 ${
+                  isActive ? "font-medium text-foreground" : "text-muted"
                 }`}
               >
                 {l.label}
-                <span
-                  aria-hidden
-                  className={`flash-sunrise absolute inset-x-4 -bottom-0.5 h-[3px] origin-left rounded-full transition-transform duration-300 ease-out ${
-                    isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                  }`}
-                />
               </a>
             );
           })}
@@ -88,7 +133,7 @@ export default function Navbar() {
         <button
           className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
           onClick={() => setMenuOpen((o) => !o)}
-          aria-label="Toggle menu"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
         >

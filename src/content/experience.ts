@@ -2,7 +2,8 @@ export type Experience = {
   role: string;
   company: string;
   period: string;
-  type?: string;
+  /** Shown as a highlighted card (current positions). */
+  current?: boolean;
   description: string[];
   link?: string;
 };
@@ -11,8 +12,8 @@ export const experiences: Experience[] = [
   {
     role: "AI4Business Lab Coordinator, Research Assistant & Teaching Assistant",
     company: "SDSU Research Foundation",
-    period: "January 2026 — Present",
-    type: "Current",
+    period: "Jan 2026 – Present",
+    current: true,
     link: "https://business.sdsu.edu/centers-institutes/ai4business",
     description: [
       "Co-authored “Failures at the Seam,” a 14-page socio-technical survey of LLM-generated code risks across 4 dimensions, submitted to HICSS 2026. Authored the section on technical failure modes: bugs, API misuse, package hallucination and slopsquatting, insecure code, and performance issues.",
@@ -24,7 +25,8 @@ export const experiences: Experience[] = [
   {
     role: "Secretary",
     company: "AI For All, San Diego State University",
-    period: "August 2026 — Present",
+    period: "Aug 2026 – Present",
+    current: true,
     link: "https://www.linkedin.com/company/sdsuaiforall/",
     description: [
       "Officer for a new AI-focused student organization at San Diego State.",
@@ -33,7 +35,7 @@ export const experiences: Experience[] = [
   {
     role: "Applied Machine Learning Intern",
     company: "Realty Income",
-    period: "June — August 2026",
+    period: "Jun – Aug 2026",
     link: "https://www.realtyincome.com/",
     description: [
       "Owned a 0–100 tenant and property scoring engine on Databricks (batched FinBERT over SEC filings and news, plus FRED, Census ACS, and yfinance); cut its runtime 21×, from 848 to 40 seconds, and reached 93% accuracy against the portfolio's market sentiment labels.",
@@ -45,7 +47,7 @@ export const experiences: Experience[] = [
   {
     role: "Business Data Solutions Architect Intern",
     company: "SWCA Environmental Consultants",
-    period: "June — August 2025",
+    period: "Jun – Aug 2025",
     link: "https://www.swca.com/",
     description: [
       "Trained iterations of SARIMAX time series models to forecast a 365-day horizon of benefit hours for 1,800 employees from 3.5M+ historical records, trends, and regressive variables.",

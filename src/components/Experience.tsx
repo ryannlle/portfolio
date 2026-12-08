@@ -10,19 +10,36 @@ export default function Experience() {
     <Section id="experience" surface>
       <SectionHeading title="Experience" />
 
-      <ol className="relative">
+      <ol className="relative space-y-4">
         {experiences.map((exp, i) => (
-          <li key={exp.role + exp.company} className="border-t border-line">
-            <FadeIn delay={i * 0.05} className="grid gap-3 py-9 md:grid-cols-[200px_1fr] md:gap-12">
-              <div className="font-mono text-sm text-subtle">
-                <p>{exp.period}</p>
-                {exp.type && (
-                  <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 font-sans text-xs font-medium text-foreground ring-1 ring-line">
-                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                    {exp.type}
-                  </p>
+          <li
+            key={exp.role + exp.company}
+            className={
+              exp.current
+                ? "relative overflow-hidden rounded-3xl border border-line bg-white shadow-[var(--shadow-card)]"
+                : "border-t border-line first-of-type:border-t-0"
+            }
+          >
+            {/* Current roles: white card with a gradient edge, so they read first. */}
+            {exp.current && (
+              <span aria-hidden className="flash-sunrise absolute inset-y-0 left-0 w-1.5" />
+            )}
+            <FadeIn
+              delay={i * 0.05}
+              className={`grid gap-3 md:grid-cols-[200px_1fr] md:gap-12 ${
+                exp.current ? "px-6 py-8 sm:px-8" : "py-9"
+              }`}
+            >
+              <p className="font-mono text-sm text-subtle">
+                {exp.current ? (
+                  <>
+                    {exp.period.replace(/\s*–\s*Present$/, "")} –{" "}
+                    <span className="font-semibold text-accent">Present</span>
+                  </>
+                ) : (
+                  exp.period
                 )}
-              </div>
+              </p>
               <div>
                 <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-foreground md:text-2xl">
                   {exp.role}

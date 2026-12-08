@@ -10,8 +10,8 @@ export const certifications: Certification[] = [
   {
     title: "Google Cloud Data Analytics Certificate",
     issuer: "Google Cloud",
-    issued: "March 2026",
-    expires: "March 2029",
+    issued: "Mar 2026",
+    expires: "Mar 2029",
     credentialUrl:
       "https://www.credly.com/badges/31cd534e-9220-4e9e-a350-3b5e802a3584/public_url",
   },

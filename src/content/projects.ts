@@ -45,7 +45,7 @@ export const featuredProjects: Project[] = [
     flash: "sunrise",
     subtitle: "Multimodal Recipe Generation: Fridge Photo to Recipes",
     badge: "In progress",
-    period: "Sep 2026 — Present",
+    period: "Sep 2026 – Present",
     org: "SDSU · 3-person team",
     repo: "https://github.com/jimmyyyly/Multimodal-Multilabel-and-Language-Models-for-Recipe-Generation-What-Can-I-Cook-",
     description:
@@ -85,7 +85,7 @@ export const featuredProjects: Project[] = [
     flash: "lagoon",
     subtitle: "Tenant & Location Scoring Engine for Commercial Real Estate",
     badge: "Flagship",
-    period: "Jun — Aug 2026",
+    period: "Jun – Aug 2026",
     org: "Realty Income",
     orgUrl: "https://www.realtyincome.com/",
     description:
@@ -140,21 +140,6 @@ export const projects: Project[] = [
     },
   },
   {
-    title: "Malicious URL Detection",
-    metrics: [
-      { value: "0.92", label: "weighted F1" },
-      { value: "128,224", label: "URLs classified" },
-      { value: "4", label: "classes" },
-    ],
-    flash: "ember",
-    subtitle: "Feed-Forward Neural Network Classifier",
-    description:
-      "An MLP neural network for 4-class URL classification, reaching a 0.92 weighted F1-score on 128,224 URLs. I built the full preprocessing pipeline, engineering Shannon entropy, lexical, and structural features from each URL.",
-    tags: ["Python", "Neural Networks", "scikit-learn", "Feature Engineering", "Pandas"],
-    period: "Aug — Dec 2025",
-    repo: "https://github.com/ryannlle/MaliciousUrlDetection",
-  },
-  {
     title: "Benefit Hours Forecasting",
     metrics: [
       { value: "3.5M+", label: "records cleaned" },
@@ -166,9 +151,24 @@ export const projects: Project[] = [
     description:
       "Cleaned 3.5M+ records of multi-year benefit hours, then ran every combination of employee demographics through isolated SARIMAX models in a Microsoft Fabric pipeline to forecast vacation and sick leave a year out. Delivered as Power BI dashboards to 100+ stakeholders, including the C-suite.",
     tags: ["Python", "SARIMAX", "Power BI", "Microsoft Fabric", "Data Pipelines"],
-    period: "Jun — Aug 2025",
+    period: "Jun – Aug 2025",
     org: "SWCA",
     orgUrl: "https://www.swca.com/",
+  },
+  {
+    title: "Malicious URL Detection",
+    metrics: [
+      { value: "0.92", label: "weighted F1" },
+      { value: "128,224", label: "URLs classified" },
+      { value: "4", label: "classes" },
+    ],
+    flash: "ember",
+    subtitle: "Feed-Forward Neural Network Classifier",
+    description:
+      "An MLP neural network for 4-class URL classification, reaching a 0.92 weighted F1-score on 128,224 URLs. I built the full preprocessing pipeline, engineering Shannon entropy, lexical, and structural features from each URL.",
+    tags: ["Python", "Neural Networks", "scikit-learn", "Feature Engineering", "Pandas"],
+    period: "Aug – Dec 2025",
+    repo: "https://github.com/ryannlle/MaliciousUrlDetection",
   },
   {
     title: "Basketball AI Assistant",
@@ -181,7 +181,7 @@ export const projects: Project[] = [
     description:
       "A YOLOv8 model trained on 2,000 labeled image pairs for player detection and pose estimation, built for SDSU Men’s Basketball. It powers dribble counting and in-game event recognition from game footage.",
     tags: ["Python", "YOLOv8", "PyTorch", "Computer Vision", "Pose Estimation"],
-    period: "Mar — Jul 2025",
+    period: "Mar – Jul 2025",
     repo: "https://github.com/ryannlle/SDSU_Basketball_AI_Project",
   },
   {
@@ -195,7 +195,7 @@ export const projects: Project[] = [
     description:
       "A full-stack reporting app on an 11-entity relational database: Flask and Jinja2 on the front, 20+ optimized SQL queries underneath, turning rental data into interactive business insights.",
     tags: ["Python", "Flask", "SQL", "SQLite", "ER Modeling"],
-    period: "Aug — Dec 2024",
+    period: "Aug – Dec 2024",
     repo: "https://github.com/ryannlle/ReportingDashboard",
   },
 ];
