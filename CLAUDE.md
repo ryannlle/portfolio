@@ -30,12 +30,26 @@ Inspired by Netlify / Stripe / Linear / Shield AI, not copied from them.
 - **Motion explains, never decorates:** fade-in on scroll, detection boxes
   drawing in, runtime bars growing, slow tile drift. All of it must work
   under `prefers-reduced-motion` (CSS makes it instant).
-- **Section headings:** mono chapter marker ("01 — Selected work") plus a
-  headline that makes a point, not just a label.
+- **Section headings:** plain and generic ("Projects", "Experience",
+  "About", "Skills", "Get in touch") with a small flash bar above. Ryan
+  prefers no slogan headings.
+- **Hero:** Ryan's name is the H1; "I build ML that makes decisions." is the
+  subtitle. Right side is the overview card (school, GPA, graduation, current
+  and previous roles). No project visuals or stand-alone stats in the hero.
+- **Numbers always sit with their project.** Never show a metric (21×, 93%,
+  0.97…) without the project it belongs to. Every project card has a metrics row.
+- **Featured projects:** the gradient art panel holds the visual, the pipeline
+  and the results grid (white glass cards); the text side holds the
+  description, "What I did" and tags.
+- **Cursor glow:** a soft pastel glow (`CursorGlow`, multiply blend) is
+  approved by Ryan; keep it subtle. Nav links get a hover pill plus a
+  gradient underline, and the active section is underlined (scroll spy).
+- **About:** static photo (no sticky), large lead sentence, coursework and
+  involvement lists.
 
 ## Avoid (looks AI-generated / "vibe coded")
-Purple-to-indigo gradient text; gradient text on every heading; blurry glow
-orbs and cursor glows; centered-name-plus-tagline heroes; generic taglines
+Purple-to-indigo gradient text; gradient text on any heading; blurry glow
+orbs (the subtle pastel cursor glow is the one approved exception); centered-name-plus-tagline heroes; generic taglines
 ("at the intersection of…"); three-icon feature grids; emoji icons; bento grids
 for no reason; typewriter role effects; particle/neural-net backgrounds; skill
 percentage bars; pill tags everywhere; motion that doesn't explain anything.

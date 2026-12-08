@@ -5,18 +5,31 @@ import Section from "./Section";
 import SectionHeading from "./SectionHeading";
 import { ArrowUpRight } from "./Icons";
 
+/* One accent per category: a flash swatch plus an AA-contrast text colour. */
+const accents = [
+  { swatch: "flash-lagoon", text: "text-[#0a6e78]" },
+  { swatch: "flash-orchid", text: "text-[#5b4bdb]" },
+  { swatch: "flash-citrus", text: "text-[#c2410c]" },
+  { swatch: "flash-sunrise", text: "text-[#be185d]" },
+];
+
 export default function Skills() {
   return (
     <Section id="skills" surface>
-      <SectionHeading index="04" label="Skills" title="The stack behind the numbers." />
+      <SectionHeading title="Skills" />
 
       <div className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {skillCategories.map((cat, i) => (
           <FadeIn key={cat.title} delay={i * 0.04} className="bg-white p-6">
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">{cat.title}</h3>
+            <h3
+              className={`flex items-center gap-2.5 font-display text-lg font-bold tracking-[-0.01em] ${accents[i % accents.length].text}`}
+            >
+              <span aria-hidden className={`${accents[i % accents.length].swatch} h-3 w-3 rounded-[4px]`} />
+              {cat.title}
+            </h3>
             <ul className="mt-4 space-y-1.5">
               {cat.skills.map((s) => (
-                <li key={s} className="text-[15px] text-foreground">
+                <li key={s} className="text-base text-foreground">
                   {s}
                 </li>
               ))}
@@ -27,7 +40,10 @@ export default function Skills() {
 
       <FadeIn>
         <div id="certifications" className="mt-10">
-          <h3 className="mb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">Certifications</h3>
+          <h3 className="mb-4 flex items-center gap-2.5 font-display text-lg font-bold text-foreground">
+            <span aria-hidden className="flash-tide h-3 w-3 rounded-[4px]" />
+            Certifications
+          </h3>
           <ul className="grid gap-3 md:grid-cols-2">
             {certifications.map((c) => (
               <li key={c.title}>

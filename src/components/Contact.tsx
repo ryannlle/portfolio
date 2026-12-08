@@ -10,9 +10,8 @@ export default function Contact() {
       <div className="wash grain relative mx-auto max-w-[1400px] overflow-hidden rounded-[2rem] border border-line/60">
         <div className="relative z-[2] mx-auto max-w-3xl px-5 py-24 text-center sm:px-6 md:py-32">
           <FadeIn>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-subtle">05 — Contact</p>
-            <h2 className="mt-4 font-display text-5xl font-extrabold tracking-[-0.045em] text-foreground md:text-7xl">
-              Let&apos;s build something.
+            <h2 className="font-display text-5xl font-extrabold tracking-[-0.045em] text-foreground md:text-6xl">
+              Get in touch
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-lg text-muted">
               Graduating {site.graduation} and open to full-time roles in applied ML and data from

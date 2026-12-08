@@ -7,12 +7,7 @@ import { ArrowUpRight } from "./Icons";
 export default function Experience() {
   return (
     <Section id="experience" surface>
-      <SectionHeading
-        index="02"
-        label="Experience"
-        title="Where the work happened."
-        intro="Industry ML, research, and the data systems underneath both."
-      />
+      <SectionHeading title="Experience" />
 
       <ol className="relative">
         {experiences.map((exp, i) => (

@@ -116,6 +116,11 @@ export const featuredProjects: Project[] = [
 export const projects: Project[] = [
   {
     title: "Failures at the Seam",
+    metrics: [
+      { value: "14", label: "pages" },
+      { value: "4", label: "risk dimensions" },
+      { value: "6", label: "authors" },
+    ],
     flash: "orchid",
     subtitle: "A Socio-Technical Survey of LLM-Generated Code Risks",
     description:
@@ -137,6 +142,11 @@ export const projects: Project[] = [
   },
   {
     title: "Malicious URL Detection",
+    metrics: [
+      { value: "0.92", label: "weighted F1" },
+      { value: "128,224", label: "URLs classified" },
+      { value: "4", label: "classes" },
+    ],
     flash: "ember",
     subtitle: "Feed-Forward Neural Network Classifier",
     description:
@@ -147,6 +157,11 @@ export const projects: Project[] = [
   },
   {
     title: "Benefit Hours Forecasting",
+    metrics: [
+      { value: "3.5M+", label: "records cleaned" },
+      { value: "1,800", label: "employees forecast" },
+      { value: "365-day", label: "horizon" },
+    ],
     flash: "citrus",
     subtitle: "SARIMAX Time Series for SWCA",
     description:
@@ -158,6 +173,10 @@ export const projects: Project[] = [
   },
   {
     title: "Basketball AI Assistant",
+    metrics: [
+      { value: "2,000", label: "labeled image pairs" },
+      { value: "YOLOv8", label: "detection + pose" },
+    ],
     flash: "tide",
     subtitle: "Computer Vision for SDSU Athletics",
     description:
@@ -168,6 +187,10 @@ export const projects: Project[] = [
   },
   {
     title: "Movie Rental Dashboard",
+    metrics: [
+      { value: "11", label: "entities modeled" },
+      { value: "20+", label: "optimized SQL queries" },
+    ],
     flash: "orchid",
     subtitle: "Full-Stack Database & Reporting App",
     description:

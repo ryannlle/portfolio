@@ -8,6 +8,25 @@ import { ArrowUpRight } from "./Icons";
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState<string>("");
+
+  // Scroll spy: mark the nav link of the section in the middle of the viewport.
+  useEffect(() => {
+    const ids = nav.map((l) => l.href.slice(1));
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(e.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    sections.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -33,16 +52,28 @@ export default function Navbar() {
           {site.name}
         </a>
 
-        <div className="hidden items-center gap-8 md:flex">
-          {nav.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-[15px] text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none"
-            >
-              {l.label}
-            </a>
-          ))}
+        <div className="hidden items-center gap-1 rounded-full p-1 md:flex">
+          {nav.map((l) => {
+            const isActive = active === l.href.slice(1);
+            return (
+              <a
+                key={l.href}
+                href={l.href}
+                aria-current={isActive ? "true" : undefined}
+                className={`group relative rounded-full px-4 py-2 text-[15px] transition-colors duration-200 hover:bg-surface hover:text-foreground focus-visible:bg-surface focus-visible:text-foreground focus-visible:outline-none ${
+                  isActive ? "text-foreground" : "text-muted"
+                }`}
+              >
+                {l.label}
+                <span
+                  aria-hidden
+                  className={`flash-sunrise absolute inset-x-4 -bottom-0.5 h-[3px] origin-left rounded-full transition-transform duration-300 ease-out ${
+                    isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                />
+              </a>
+            );
+          })}
         </div>
 
         <div className="hidden items-center gap-2 md:flex">

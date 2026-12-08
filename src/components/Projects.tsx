@@ -73,30 +73,57 @@ function RepoLink({ project, label = false }: { project: Project; label?: boolea
 
 function Pipeline({ steps }: { steps: NonNullable<Project["pipeline"]> }) {
   return (
-    <ol aria-label="System pipeline" className="grid gap-2 sm:grid-cols-4">
-      {steps.map((s, i) => (
-        <li key={s.label} className="relative rounded-xl border border-line bg-white px-3 py-2.5">
-          <p className="font-mono text-[10px] text-subtle">{String(i + 1).padStart(2, "0")}</p>
-          <p className="mt-0.5 text-sm font-semibold leading-snug text-foreground">{s.label}</p>
-          {s.detail && <p className="text-xs leading-snug text-muted">{s.detail}</p>}
-          {i < steps.length - 1 && (
-            <ArrowRight className="absolute -right-[13px] top-1/2 z-10 hidden h-4 w-4 -translate-y-1/2 rounded-full bg-white text-subtle sm:block" />
-          )}
-        </li>
-      ))}
-    </ol>
+    <div className="rounded-2xl bg-white/90 p-4 shadow-[var(--shadow-lift)] backdrop-blur">
+      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">Pipeline</p>
+      <ol aria-label="System pipeline" className="mt-3 space-y-0">
+        {steps.map((s, i) => (
+          <li key={s.label} className="relative flex gap-3 pb-3 last:pb-0">
+            {i < steps.length - 1 && (
+              <span aria-hidden className="absolute left-[11px] top-6 h-[calc(100%-18px)] w-px bg-line" />
+            )}
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-foreground font-mono text-[10px] text-white">
+              {i + 1}
+            </span>
+            <span className="pt-0.5">
+              <span className="block text-sm font-semibold leading-snug text-foreground">{s.label}</span>
+              {s.detail && <span className="block text-xs leading-snug text-muted">{s.detail}</span>}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function MetricGrid({ metrics, note }: { metrics: NonNullable<Project["metrics"]>; note?: string }) {
+  return (
+    <div className="rounded-2xl bg-white/90 p-4 shadow-[var(--shadow-lift)] backdrop-blur">
+      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">Results</p>
+      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-4">
+        {metrics.map((m) => (
+          <div key={m.label}>
+            <dt className="sr-only">{m.label}</dt>
+            <dd className="font-display text-2xl font-extrabold tracking-[-0.04em] text-foreground">{m.value}</dd>
+            <dd className="mt-0.5 text-xs leading-snug text-muted">{m.label}</dd>
+          </div>
+        ))}
+      </dl>
+      {note && <p className="mt-3 border-t border-line pt-2 text-[11px] text-subtle">{note}</p>}
+    </div>
   );
 }
 
 function FeaturedCard({ project, flip }: { project: Project; flip: boolean }) {
   return (
     <Card id={slug(project.title)} interactive={false} className="scroll-mt-24">
-      <div className={`grid lg:grid-cols-[0.9fr_1.1fr] ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
+      <div className={`grid lg:grid-cols-[0.85fr_1.15fr] ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
         {/* Art panel */}
-        <div className={`flash-${project.flash ?? "sunrise"} grain flex justify-center p-6 sm:p-10`}>
-          <div className="relative z-[2] w-full max-w-sm self-start lg:sticky lg:top-28">
+        <div className={`flash-${project.flash ?? "sunrise"} grain flex items-center justify-center p-5 sm:p-8`}>
+          <div className="relative z-[2] flex w-full max-w-sm flex-col justify-center gap-4">
             {project.art === "detection" && <DetectionMock />}
             {project.art === "runtime" && <RuntimeMock />}
+            {project.pipeline && <Pipeline steps={project.pipeline} />}
+            {project.metrics && <MetricGrid metrics={project.metrics} note={project.note} />}
           </div>
         </div>
 
@@ -115,8 +142,6 @@ function FeaturedCard({ project, flip }: { project: Project; flip: boolean }) {
             <p className="mt-4 leading-relaxed text-muted">{project.description}</p>
           </div>
 
-          {project.pipeline && <Pipeline steps={project.pipeline} />}
-
           {project.highlights && (
             <div>
               <h4 className="mb-3 font-mono text-xs uppercase tracking-[0.16em] text-subtle">
@@ -130,23 +155,6 @@ function FeaturedCard({ project, flip }: { project: Project; flip: boolean }) {
                   </li>
                 ))}
               </ul>
-            </div>
-          )}
-
-          {project.metrics && (
-            <div>
-              <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
-                {project.metrics.map((m) => (
-                  <div key={m.label} className="bg-white px-4 py-3.5">
-                    <dt className="sr-only">{m.label}</dt>
-                    <dd className="font-display text-2xl font-extrabold tracking-[-0.04em] text-foreground">
-                      {m.value}
-                    </dd>
-                    <dd className="mt-0.5 text-xs leading-snug text-subtle">{m.label}</dd>
-                  </div>
-                ))}
-              </dl>
-              {project.note && <p className="mt-2 text-xs text-subtle">{project.note}</p>}
             </div>
           )}
 
@@ -171,6 +179,17 @@ function ProjectCard({ project }: { project: Project }) {
         </h3>
         <p className="mt-1 text-sm font-medium text-accent">{project.subtitle}</p>
         <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{project.description}</p>
+        {project.metrics && (
+          <dl className="mt-5 flex flex-wrap divide-x divide-line rounded-xl border border-line">
+            {project.metrics.map((m) => (
+              <div key={m.label} className="min-w-0 flex-1 px-3 py-2.5">
+                <dt className="sr-only">{m.label}</dt>
+                <dd className="font-display text-lg font-extrabold tracking-[-0.03em] text-foreground">{m.value}</dd>
+                <dd className="text-[11px] leading-snug text-subtle">{m.label}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         <div className="mt-5">
           <Tags tags={project.tags} />
         </div>
@@ -194,12 +213,7 @@ export default function Projects() {
 
   return (
     <Section id="projects" size="lg">
-      <SectionHeading
-        index="01"
-        label="Selected work"
-        title="Problem, system, result."
-        intro="Two case studies first, then the rest. Every project lists what I built and what it measurably did."
-      />
+      <SectionHeading title="Projects" />
 
       <div className="space-y-6">
         {featuredProjects.map((p, i) => (

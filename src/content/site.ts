@@ -14,16 +14,29 @@ export const site = {
   availability: "Open to full-time roles from Summer 2027",
 };
 
-/** Hero proof strip: the four numbers a recruiter should leave with. */
-export const proof = [
-  { value: "21×", label: "faster scoring pipeline", href: "#market-sentiment-analysis" },
-  { value: "93%", label: "accuracy on a live portfolio", href: "#market-sentiment-analysis" },
-  { value: "0.97", label: "mAP, ingredient recognition", href: "#what-can-i-cook" },
-  { value: "3.8", label: "GPA, SDSU", href: "#about" },
-];
+/** Hero overview card: who Ryan is right now, at a glance. */
+export const overview = {
+  education: {
+    school: "San Diego State University",
+    degree: "B.S. Management Information Systems · Minor in Computer Science",
+    stats: [
+      { label: "GPA", value: "3.8" },
+      { label: "Graduating", value: "May 2027" },
+    ],
+  },
+  now: [
+    { role: "Research Assistant & Lab Coordinator", org: "AI4Business Lab, SDSU" },
+    { role: "Data engineering & evaluation lead", org: "What Can I Cook?, multimodal ML" },
+    { role: "Secretary", org: "AI For All, SDSU" },
+  ],
+  previously: [
+    { role: "Applied Machine Learning Intern", org: "Realty Income · Summer 2026" },
+    { role: "Business Data Solutions Architect Intern", org: "SWCA · Summer 2025" },
+  ],
+};
 
 export const nav = [
-  { label: "Work", href: "#projects" },
+  { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
