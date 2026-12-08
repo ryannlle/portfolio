@@ -6,12 +6,13 @@ import Card from "./Card";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
 
-// Featured card counts as one, so 4 here keeps the section at five projects
-// until the reader opts into the rest.
+// Two featured cards sit above the grid; 4 grid cards keeps the first screen
+// of the section to six projects until the reader opts into the rest.
 const INITIAL_VISIBLE = 4;
 
 type Metric = { value: string; label: string };
 type Cta = { label: string; href: string };
+type Step = { label: string; detail?: string };
 
 type Project = {
   title: string;
@@ -24,38 +25,93 @@ type Project = {
   repo?: string;
   cta?: Cta;
   metrics?: Metric[];
+  /** featured only: pill next to the period, e.g. "Flagship" */
+  badge?: string;
+  /** featured only: what I personally built, resume-style with numbers */
+  highlights?: string[];
+  /** featured only: a left-to-right system diagram */
+  pipeline?: Step[];
+  /** featured only: small print under the metrics */
+  note?: string;
 };
 
-const featuredProject: Project = {
-  title: "Market Sentiment Analysis",
-  subtitle: "Tenant & Location Scoring Engine for Commercial Real Estate",
-  description:
-    "A decision engine that grades commercial real estate tenants and properties on a 0 to 100 scale, split into a tenant financial-health sub-score and a location economic-health sub-score with a confidence rating for data completeness. It draws on SEC EDGAR, FRED, Census ACS, yfinance, and local news RSS, and scores filing and news sentiment with FinBERT in batched inference on Databricks. A trade-area mode evaluates a property's full economic catchment with an equal-area geospatial buffer and spatial SQL. Query tuning (column pruning, restoring Parquet predicate pushdown, session caching) cut a single evaluation from about 15 minutes to under a minute over a 44GB, ~837K-row offline store.",
-  tags: [
-    "Python",
-    "Databricks",
-    "FinBERT",
-    "MLflow",
-    "Geospatial Analysis",
-    "NLP",
-  ],
-  period: "Jun — Aug 2026",
-  org: "Realty Income",
-  orgUrl: "https://www.realtyincome.com/",
-  metrics: [
-    { value: "0–100", label: "composite score" },
-    { value: "15m → <60s", label: "per evaluation" },
-    { value: "837K", label: "rows · 44GB store" },
-    { value: "MLflow", label: "every run logged" },
-  ],
-};
+const featuredProjects: Project[] = [
+  {
+    title: "What Can I Cook?",
+    subtitle: "Multimodal Recipe Generation: Fridge Photo to Recipes",
+    badge: "In progress",
+    period: "Sep 2026 — Present",
+    org: "SDSU · 3-person team",
+    repo: "https://github.com/jimmyyyly/Multimodal-Multilabel-and-Language-Models-for-Recipe-Generation-What-Can-I-Cook-",
+    description:
+      "Take a photo of your fridge and get recipes that use only what's in it. Stage 1 fine-tunes a DINOv3 vision transformer for multi-label ingredient recognition, trained on mosaics of single-item photos, with SigLIP 2 zero-shot covering non-produce items like eggs and milk. Stage 2 fine-tunes GPT-2 and Flan-T5 on RecipeNLG, generates 8 candidate recipes, and reranks them to keep the one that sticks closest to the detected ingredients.",
+    pipeline: [
+      { label: "Fridge photo" },
+      { label: "Ingredient recognition", detail: "DINOv3 ViT-B/16 + SigLIP 2" },
+      { label: "Recipe generation", detail: "GPT-2 / Flan-T5, best of 8" },
+      { label: "Recipes", detail: "only what you have" },
+    ],
+    highlights: [
+      "Lead data engineering: packed 160,731 VegFru images (16.6 GB across ~160K files) into 27 shards with a per-image manifest, cutting every session's data load from 45+ minutes to about 2, and converted the 2.1 GB, 2.23M-recipe RecipeNLG CSV into a 0.68 GB Parquet store.",
+      "Lead model evaluation: froze the team's scoring rules and built a test set of 68 real fridge photos from 16 fridges, scoring every system on F1 and set IoU with bootstrap 95% confidence intervals resampled over whole fridges.",
+      "Benchmark the fine-tuned models against ResNet-50 and zero-shot SigLIP 2 baselines for recognition, and against a retrieval baseline for generation, on ingredient coverage, hallucination rate, and BLEU/ROUGE.",
+    ],
+    tags: [
+      "Python",
+      "PyTorch",
+      "Hugging Face Transformers",
+      "DINOv3",
+      "GPT-2",
+      "Flan-T5",
+      "SigLIP 2",
+      "Multimodal",
+    ],
+    metrics: [
+      { value: "0.97 mAP", label: "DINOv3 on held-out mosaics (ResNet-50: 0.78)" },
+      { value: "82%", label: "ingredient coverage, GPT-2 best of 8" },
+      { value: "27% → 6.7%", label: "hallucinated ingredients vs. retrieval" },
+      { value: "160K + 2.2M", label: "images + recipes in the pipeline" },
+    ],
+    note: "Early results on validation data. Final test evaluation in progress.",
+  },
+  {
+    title: "Market Sentiment Analysis",
+    subtitle: "Tenant & Location Scoring Engine for Commercial Real Estate",
+    badge: "Flagship",
+    period: "Jun — Aug 2026",
+    org: "Realty Income",
+    orgUrl: "https://www.realtyincome.com/",
+    description:
+      "A decision engine that grades net-lease tenants and properties on a 0 to 100 scale, split into a tenant financial-health sub-score and a location economic-health sub-score, each with a confidence rating for data completeness. A trade-area mode scores a property's full economic catchment with an equal-area geospatial buffer and spatial SQL.",
+    highlights: [
+      "Owned the scoring engine end to end: batched FinBERT sentiment inference over SEC filings and news RSS feeds, combined with FRED, Census ACS, and yfinance data in an MLflow-tracked Databricks pipeline.",
+      "Cut end-to-end runtime 21×, from 848 to 40 seconds, after profiling traced the bottleneck to an lpad() call that blocked Parquet predicate pushdown on a 44 GB, 837K-row store.",
+      "Reached 93% accuracy on Realty Income's portfolio, validated against predefined market sentiment labels.",
+    ],
+    tags: [
+      "Python",
+      "Databricks",
+      "FinBERT",
+      "MLflow",
+      "Spark SQL",
+      "Geospatial Analysis",
+      "NLP",
+    ],
+    metrics: [
+      { value: "21×", label: "faster: 848s → 40s per evaluation" },
+      { value: "93%", label: "accuracy on the live portfolio" },
+      { value: "837K", label: "rows · 44 GB offline store" },
+      { value: "0–100", label: "composite score, 2 sub-scores" },
+    ],
+  },
+];
 
 const projects: Project[] = [
   {
     title: "Failures at the Seam",
     subtitle: "A Socio-Technical Survey of LLM-Generated Code Risks",
     description:
-      "A six-author survey, submitted to HICSS, that maps the failure modes of LLM-generated code onto Socio-Technical Systems theory: inherent model limitations, the human behaviors that trigger them, and the technical and societal consequences that follow. I led the technical consequences section, covering bugs, API misuse, package hallucination and slopsquatting, insecure code, and performance issues, drawn from peer-reviewed work across ACM, IEEE, USENIX, and AAAI venues.",
+      "A 14-page, six-author survey submitted to HICSS 2026 that maps the failure modes of LLM-generated code across 4 dimensions of Socio-Technical Systems theory: inherent model limitations, the human behaviors that trigger them, and the technical and societal consequences that follow. I authored the technical consequences section, covering bugs, API misuse, package hallucination and slopsquatting, insecure code, and performance issues, drawn from peer-reviewed work across ACM, IEEE, USENIX, and AAAI venues.",
     tags: [
       "Technical Writing",
       "LLMs",
@@ -84,7 +140,7 @@ const projects: Project[] = [
     title: "Benefit Hours Forecasting",
     subtitle: "SARIMAX Time Series for SWCA",
     description:
-      "SARIMAX forecasting models processing 3.5M+ employee records to predict benefit hours across demographics, delivered via interactive Power BI dashboards to C-suite leadership for financial and workforce planning.",
+      "Aggregated and cleaned 3.5M+ records of multi-year benefit hours, then maintained a Microsoft Fabric pipeline that runs every combination of employee demographics through isolated SARIMAX models, forecasting a 365-day horizon of vacation and sick-leave hours for 1,800 employees. Delivered as Power BI dashboards to 100+ stakeholders, including the C-suite, for workforce and revenue planning.",
     tags: ["Python", "SARIMAX", "Power BI", "Microsoft Fabric", "Data Pipelines"],
     period: "Jun — Aug 2025",
     org: "SWCA",
@@ -166,6 +222,143 @@ function TagRow({ tags }: { tags: string[] }) {
   );
 }
 
+function RepoLink({ project, withLabel }: { project: Project; withLabel?: boolean }) {
+  if (!project.repo) return null;
+  return (
+    <a
+      href={project.repo}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex shrink-0 items-center gap-1.5 text-xs text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none"
+      aria-label={`View ${project.title} on GitHub`}
+    >
+      <GitHubIcon />
+      {withLabel && <span aria-hidden>Code</span>}
+    </a>
+  );
+}
+
+/** System diagram: numbered stages joined by arrows; stacks on mobile. */
+function Pipeline({ steps }: { steps: Step[] }) {
+  return (
+    <ol
+      aria-label="System pipeline"
+      className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-stretch"
+    >
+      {steps.map((step, i) => (
+        <li key={step.label} className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center">
+          <div className="flex-1 rounded-xl border border-white/10 bg-white/[0.02] px-3.5 py-3">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent/70">
+              {String(i + 1).padStart(2, "0")}
+            </p>
+            <p className="mt-1 text-sm font-medium leading-snug text-foreground">
+              {step.label}
+            </p>
+            {step.detail && (
+              <p className="mt-0.5 text-xs leading-snug text-muted">
+                {step.detail}
+              </p>
+            )}
+          </div>
+          {i < steps.length - 1 && (
+            <svg
+              aria-hidden
+              className="h-4 w-4 shrink-0 rotate-90 self-center text-white/25 sm:rotate-0"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              strokeWidth={2}
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+            </svg>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function FeaturedCard({ project }: { project: Project }) {
+  return (
+    <Card className="p-6 md:p-8">
+      <div className="mb-5 flex items-start justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          {project.badge && (
+            <span className="rounded-full border border-accent/25 px-2.5 py-0.5 text-xs font-medium text-accent">
+              {project.badge}
+            </span>
+          )}
+          <span className="text-xs text-muted">{project.period}</span>
+          {project.org && (
+            <>
+              <span className="text-xs text-white/20">·</span>
+              <OrgLink org={project.org} orgUrl={project.orgUrl} />
+            </>
+          )}
+        </div>
+        <RepoLink project={project} withLabel />
+      </div>
+
+      <div className="grid gap-8 md:grid-cols-[1fr_250px] md:gap-12">
+        <div className="min-w-0">
+          <h3 className="text-chrome text-2xl font-semibold tracking-tight md:text-3xl">
+            {project.title}
+          </h3>
+          <p className="mb-4 mt-1 text-sm text-accent/80">{project.subtitle}</p>
+          <p className="text-sm leading-relaxed text-muted">
+            {project.description}
+          </p>
+
+          {project.pipeline && <Pipeline steps={project.pipeline} />}
+
+          {project.highlights && (
+            <div className="mt-7">
+              <h4 className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-foreground/70">
+                What I did
+              </h4>
+              <ul className="space-y-2.5">
+                {project.highlights.map((h) => (
+                  <li
+                    key={h}
+                    className="relative pl-4 text-sm leading-relaxed text-muted before:absolute before:left-0 before:top-[9px] before:h-1 before:w-1 before:rounded-full before:bg-accent/60"
+                  >
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <TagRow tags={project.tags} />
+        </div>
+
+        {project.metrics && (
+          <div className="self-start">
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-6 rounded-xl border border-white/10 bg-white/[0.02] p-5 md:grid-cols-1">
+              {project.metrics.map((m) => (
+                <div key={m.label}>
+                  <dt className="sr-only">{m.label}</dt>
+                  <dd className="text-chrome text-xl font-semibold tabular-nums tracking-tight">
+                    {m.value}
+                  </dd>
+                  <dd className="mt-0.5 text-xs leading-snug text-muted">
+                    {m.label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            {project.note && (
+              <p className="mt-3 px-1 text-xs leading-snug text-muted/80">
+                {project.note}
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+    </Card>
+  );
+}
+
 export default function Projects() {
   const [showAll, setShowAll] = useState(false);
   const hiddenCount = projects.length - INITIAL_VISIBLE;
@@ -177,53 +370,13 @@ export default function Projects() {
       <SectionHeading label="Projects" title="What I've built." />
 
       {/* Featured */}
-      <FadeIn>
-        <Card className="mb-5 p-8">
-          <div className="mb-5 flex items-center gap-3">
-            <span className="rounded-full border border-accent/25 px-2.5 py-0.5 text-xs font-medium text-accent">
-              Flagship
-            </span>
-            <span className="text-xs text-muted">{featuredProject.period}</span>
-            {featuredProject.org && (
-              <>
-                <span className="text-xs text-white/20">·</span>
-                <OrgLink
-                  org={featuredProject.org}
-                  orgUrl={featuredProject.orgUrl}
-                />
-              </>
-            )}
-          </div>
-
-          <div className="grid gap-8 md:grid-cols-[1fr_240px] md:gap-12">
-            <div>
-              <h3 className="text-chrome text-2xl font-semibold">
-                {featuredProject.title}
-              </h3>
-              <p className="mb-4 mt-1 text-sm text-accent/80">
-                {featuredProject.subtitle}
-              </p>
-              <p className="text-sm leading-relaxed text-muted">
-                {featuredProject.description}
-              </p>
-              <TagRow tags={featuredProject.tags} />
-            </div>
-
-            {featuredProject.metrics && (
-              <div className="grid grid-cols-2 gap-x-6 gap-y-6 self-start rounded-xl border border-white/10 bg-white/[0.02] p-5 md:grid-cols-1">
-                {featuredProject.metrics.map((m) => (
-                  <div key={m.label}>
-                    <p className="text-chrome text-lg font-semibold tabular-nums">
-                      {m.value}
-                    </p>
-                    <p className="mt-0.5 text-xs text-muted">{m.label}</p>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </Card>
-      </FadeIn>
+      <div className="mb-5 space-y-5">
+        {featuredProjects.map((p, i) => (
+          <FadeIn key={p.title} delay={i * 0.05}>
+            <FeaturedCard project={p} />
+          </FadeIn>
+        ))}
+      </div>
 
       {/* Grid */}
       <div className="grid gap-5 md:grid-cols-2">
@@ -240,17 +393,7 @@ export default function Projects() {
                     </>
                   )}
                 </div>
-                {project.repo && (
-                  <a
-                    href={project.repo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex shrink-0 items-center gap-1.5 text-xs text-muted transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none"
-                    aria-label={`View ${project.title} on GitHub`}
-                  >
-                    <GitHubIcon />
-                  </a>
-                )}
+                <RepoLink project={project} />
               </div>
 
               <h3 className="text-lg font-semibold tracking-tight">

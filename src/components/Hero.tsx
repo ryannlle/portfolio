@@ -53,13 +53,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.12 }}
-          className="bg-clip-text text-6xl font-semibold tracking-tighter text-transparent md:text-8xl lg:text-9xl"
-          style={{
-            backgroundImage:
-              "linear-gradient(100deg, #ffffff, #dbe6f0, #9fb1c2, #ffffff, #cddff0)",
-            backgroundSize: "300% 100%",
-            animation: reduced ? undefined : "gradient-shift 7s ease infinite",
-          }}
+          className="text-sheen text-6xl font-semibold tracking-tighter md:text-8xl lg:text-9xl"
         >
           Ryan Le
         </motion.h1>

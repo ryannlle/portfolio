@@ -51,6 +51,26 @@ body {
   }
 }
 
+/* Hero name: a slow light sweep across brushed metal. Kept in CSS (not an
+   inline style keyed off useReducedMotion) so server and client markup match;
+   the reduced-motion rule below stops the sweep. */
+.text-sheen {
+  color: #eef2f6;
+  background-image: linear-gradient(100deg, #ffffff, #dbe6f0, #9fb1c2, #ffffff, #cddff0);
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 7s ease infinite;
+}
+
+@media (forced-colors: active) {
+  .text-sheen {
+    -webkit-text-fill-color: CanvasText;
+    color: CanvasText;
+  }
+}
+
 @keyframes gradient-shift {
   0% {
     background-position: 0% 50%;

@@ -58,17 +58,24 @@ export default function About() {
             </p>
             <p>
               As a research assistant with SDSU&apos;s AI4Business group I study
-              the risks in LLM-generated code, work that became a co-authored
-              paper,{" "}
+              the risks in LLM-generated code, work that became a 14-page
+              co-authored paper,{" "}
               <span className="text-foreground">
                 &ldquo;Failures at the Seam,&rdquo;
               </span>{" "}
-              submitted to HICSS. Over summer 2026 I was an Applied Machine
+              submitted to HICSS 2026. Over summer 2026 I was an Applied Machine
               Learning Intern at{" "}
               <span className="text-foreground">Realty Income</span>, where I
-              built a market-sentiment scoring pipeline for commercial real
-              estate and helped shape an investment thesis presented to company
-              leadership.
+              owned a FinBERT-based scoring engine for commercial real estate,
+              cut its runtime 21&times;, and pitched a 7-Eleven acquisition at a
+              7.14% risk-adjusted IRR.
+            </p>
+            <p>
+              This fall I&apos;m leading data engineering and evaluation for{" "}
+              <span className="text-foreground">What Can I Cook?</span>, a
+              multimodal pipeline that turns a photo of your fridge into recipes
+              using a fine-tuned DINOv3 vision transformer and GPT-2 / Flan-T5
+              trained on 2.2M recipes.
             </p>
           </div>
         </FadeIn>
