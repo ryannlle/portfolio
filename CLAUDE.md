@@ -62,8 +62,9 @@ Inspired by Netlify / Stripe / Linear / Shield AI, not copied from them.
   a gradient left edge and "Present" in accent; no "Current" badge.
 - **Dates:** one format everywhere: `Jun – Aug 2026`, `Jan 2026 – Present`
   (abbreviated months, en dash with spaces).
-- **About:** static photo (no sticky), large lead sentence, coursework and
-  involvement lists.
+- **About:** static photo (no sticky) beside a large lead sentence and two
+  paragraphs. Coursework and involvement sit BELOW that, full section width,
+  as horizontal rows (coursework 4 columns, involvement 3) (not vertical lists in the text column).
 
 ## Avoid (looks AI-generated / "vibe coded")
 Purple-to-indigo gradient text; gradient text on any heading; blurry glow

@@ -23,6 +23,21 @@ const coursework = [
   "System Analysis & Design",
 ];
 
+function ListRow({ title, items, cols }: { title: string; items: string[]; cols: string }) {
+  return (
+    <div>
+      <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-subtle">{title}</h3>
+      <ul className={`mt-4 grid grid-cols-2 gap-x-5 gap-y-3 text-[15px] leading-snug text-foreground sm:gap-x-8 sm:text-[17px] ${cols}`}>
+        {items.map((c) => (
+          <li key={c} className="border-l-2 border-line pl-3">
+            {c}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function About() {
   return (
     <Section id="about">
@@ -57,34 +72,27 @@ export default function About() {
               risks in LLM-generated code, which became a co-authored HICSS paper,{" "}
               <span className="text-foreground">&ldquo;Failures at the Seam.&rdquo;</span> Last
               summer at <span className="text-foreground">Realty Income</span> I owned a FinBERT
-              scoring engine and pitched an acquisition to leadership.
+              scoring engine and pitched an acquisition to leadership. Before that, at{" "}
+              <span className="text-foreground">SWCA</span>, I built SARIMAX forecasts and Power BI
+              dashboards for workforce planning. Along the way I&apos;ve picked up computer vision,
+              data pipelines and model evaluation, and I serve as Secretary of{" "}
+              <span className="text-foreground">AI For All</span>, SDSU&apos;s new AI student
+              organization.
             </p>
             <p>
-              Outside of class and work I mentor through the Asian Pacific Student Alliance and help
-              run AI For All, a new AI-focused student organization at San Diego State.
+              Outside of class and work, I enjoy golfing, staying active, watching sports, music
+              (house and R&amp;B), and spending time with friends.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-8 border-t border-line pt-8 sm:grid-cols-2">
-            <div>
-              <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-subtle">Relevant coursework</h3>
-              <ul className="mt-3 space-y-1.5 text-[17px] text-foreground">
-                {coursework.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-subtle">Involvement</h3>
-              <ul className="mt-3 space-y-1.5 text-[17px] text-foreground">
-                {involvement.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
         </FadeIn>
       </div>
+
+      {/* Full-width lists under the photo and text, spread across the page. */}
+      <FadeIn className="mt-14 space-y-10 border-t border-line pt-10">
+        <ListRow title="Relevant coursework" items={coursework} cols="lg:grid-cols-4" />
+        <ListRow title="Involvement" items={involvement} cols="lg:grid-cols-3" />
+      </FadeIn>
     </Section>
   );
 }
