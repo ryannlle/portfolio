@@ -1,100 +1,52 @@
-import FadeIn from "./FadeIn";
-import Section from "./Section";
+import { site } from "@/content/site";
+import Button from "./Button";
 import EmailCopy from "./EmailCopy";
-
-const RESUME_HREF = "/Ryan-Le-Resume.pdf";
-
-const links = [
-  { label: "Resume", href: RESUME_HREF, external: true },
-  { label: "LinkedIn", href: "https://linkedin.com/in/leryan2027", external: true },
-  { label: "GitHub", href: "https://github.com/ryannlle", external: true },
-];
+import FadeIn from "./FadeIn";
+import { ArrowUpRight, GitHubIcon, LinkedInIcon } from "./Icons";
 
 export default function Contact() {
   return (
-    <Section id="contact" size="md" divider>
-      <div className="mx-auto max-w-xl text-center">
-        <FadeIn>
-          <p className="mb-4 text-xs font-medium uppercase tracking-[0.22em] text-accent/90">
-            Contact
-          </p>
-          <h2 className="text-chrome mb-5 text-4xl font-semibold tracking-tight md:text-5xl">
-            Let&apos;s connect.
-          </h2>
-          <p className="mb-8 text-lg text-muted">
-            Graduating May 2027 and open to full-time roles in applied ML and
-            data starting that summer. Based in San Diego &amp; Irvine.
-          </p>
-        </FadeIn>
+    <section id="contact" className="px-3 pb-3 sm:px-4">
+      <div className="wash grain relative mx-auto max-w-[1400px] overflow-hidden rounded-[2rem] border border-line/60">
+        <div className="relative z-[2] mx-auto max-w-3xl px-5 py-24 text-center sm:px-6 md:py-32">
+          <FadeIn>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-subtle">05 — Contact</p>
+            <h2 className="mt-4 font-display text-5xl font-extrabold tracking-[-0.045em] text-foreground md:text-7xl">
+              Let&apos;s build something.
+            </h2>
+            <p className="mx-auto mt-5 max-w-xl text-lg text-muted">
+              Graduating {site.graduation} and open to full-time roles in applied ML and data from
+              that summer. Based in {site.location}.
+            </p>
+          </FadeIn>
 
-        <FadeIn delay={0.08}>
-          <div className="flex flex-col items-center gap-5">
-            <EmailCopy />
+          <FadeIn delay={0.08}>
+            <div className="mt-9 flex flex-col items-center gap-5">
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <Button href={`mailto:${site.email}`}>Email me</Button>
+                <Button href={site.resume} variant="secondary" external>
+                  Resume <ArrowUpRight />
+                </Button>
+              </div>
+              <EmailCopy />
+            </div>
+          </FadeIn>
+        </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <a
-                href="mailto:ryankle71@gmail.com"
-                className="rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/60"
-              >
-                Email me
+        <footer className="relative z-[2] border-t border-foreground/10 bg-white/60 backdrop-blur">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-6 text-sm text-muted sm:flex-row sm:px-6">
+            <p>&copy; {new Date().getFullYear()} {site.name}. Built with Next.js, deployed on Vercel.</p>
+            <div className="flex items-center gap-5">
+              <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-foreground">
+                <LinkedInIcon className="h-[18px] w-[18px]" />
               </a>
-              {links.map((l) => (
-                <a
-                  key={l.label}
-                  href={l.href}
-                  target={l.external ? "_blank" : undefined}
-                  rel={l.external ? "noopener noreferrer" : undefined}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-5 py-3 text-sm font-medium transition-colors hover:border-white/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
-                >
-                  {l.label}
-                  <svg
-                    aria-hidden
-                    className="h-3 w-3 opacity-50"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    strokeWidth={2.5}
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M7 17L17 7M17 7H8M17 7v9"
-                    />
-                  </svg>
-                </a>
-              ))}
+              <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-foreground">
+                <GitHubIcon className="h-[18px] w-[18px]" />
+              </a>
             </div>
           </div>
-        </FadeIn>
+        </footer>
       </div>
-
-      <footer className="mx-auto mt-20 flex max-w-6xl flex-col items-center justify-between gap-3 border-t border-white/5 pt-8 text-sm text-muted sm:flex-row">
-        <p>&copy; 2026 Ryan Le</p>
-        <p className="flex items-center gap-4">
-          <a
-            href="https://linkedin.com/in/leryan2027"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-foreground"
-          >
-            LinkedIn
-          </a>
-          <a
-            href="https://github.com/ryannlle"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-foreground"
-          >
-            GitHub
-          </a>
-          <a
-            href="mailto:ryankle71@gmail.com"
-            className="transition-colors hover:text-foreground"
-          >
-            Email
-          </a>
-        </p>
-      </footer>
-    </Section>
+    </section>
   );
 }

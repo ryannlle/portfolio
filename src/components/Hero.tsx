@@ -1,111 +1,112 @@
-"use client";
+import { proof, site } from "@/content/site";
+import Button from "./Button";
+import { ArrowRight, ArrowUpRight } from "./Icons";
+import { DetectionMock, RuntimeMock, StatTile } from "./visuals";
 
-import { motion, useReducedMotion } from "framer-motion";
+/** Confetti tiles around the collage: pure colour flashes, no meaning. */
+const confetti = [
+  { cls: "flash-orchid", style: { top: "2%", left: "46%", width: 44, height: 44, rotate: "8deg" } },
+  { cls: "flash-citrus", style: { top: "40%", left: "-3%", width: 28, height: 28, rotate: "-10deg" } },
+  { cls: "flash-tide", style: { bottom: "2%", left: "12%", width: 56, height: 36, rotate: "4deg" } },
+  { cls: "flash-ember", style: { top: "6%", right: "2%", width: 24, height: 24, rotate: "18deg" } },
+];
 
 export default function Hero() {
-  const reduced = useReducedMotion();
-
-  const drift = (extra: Record<string, number[]>) =>
-    reduced ? undefined : { ...extra };
-
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden">
-      {/* Ambient light */}
-      <motion.div
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(150,210,255,0.16) 0%, rgba(178,184,255,0.09) 35%, transparent 65%)",
-        }}
-        animate={drift({ scale: [1, 1.1, 1], opacity: [0.65, 1, 0.65] })}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="pointer-events-none absolute left-1/4 top-1/4 h-[500px] w-[500px] rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(232,180,255,0.11) 0%, transparent 65%)",
-        }}
-        animate={drift({ x: [0, 40, 0], y: [0, -32, 0], scale: [1, 1.12, 1] })}
-        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="pointer-events-none absolute bottom-1/4 right-1/5 h-[400px] w-[400px] rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(150,210,255,0.1) 0%, transparent 65%)",
-        }}
-        animate={drift({ x: [0, -30, 0], y: [0, 26, 0], scale: [1, 1.15, 1] })}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-      />
+    <section id="top" className="px-3 pt-3 sm:px-4">
+      <div className="wash grain relative mx-auto max-w-[1400px] overflow-hidden rounded-[2rem] border border-line/60">
+        <div className="relative z-[2] mx-auto grid max-w-6xl items-center gap-12 px-5 pb-12 pt-14 sm:px-6 md:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pb-20 lg:pt-24">
+          {/* Copy */}
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-white/70 px-3 py-1.5 text-sm text-foreground backdrop-blur">
+              <span aria-hidden className="pulse-dot h-2 w-2 rounded-full bg-emerald-500" />
+              {site.availability}
+            </p>
 
-      <div className="relative z-10 px-6 text-center">
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.05 }}
-          className="mb-6 text-sm uppercase tracking-widest text-muted md:text-base"
-        >
-          AI &middot; Machine Learning &middot; Data Science
-        </motion.p>
+            <h1 className="mt-6 font-display text-[3.1rem] font-extrabold leading-[0.98] tracking-[-0.045em] text-foreground sm:text-7xl lg:text-[5.25rem]">
+              I build ML that makes decisions.
+            </h1>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.12 }}
-          className="text-sheen text-6xl font-semibold tracking-tighter md:text-8xl lg:text-9xl"
-        >
-          Ryan Le
-        </motion.h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted md:text-xl">
+              I&apos;m <span className="font-semibold text-foreground">Ryan Le</span>. At Realty
+              Income I made a FinBERT scoring engine{" "}
+              <span className="font-semibold text-foreground">21× faster</span>; now I&apos;m
+              building a model that reads your fridge and writes the recipe. MIS + CS at San Diego
+              State, graduating {site.graduation}.
+            </p>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.22 }}
-          className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted md:text-xl"
-        >
-          Building intelligent systems at the intersection of
-          <br className="hidden sm:block" /> business, data, and artificial
-          intelligence.
-        </motion.p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Button href="#projects">
+                See my work <ArrowRight />
+              </Button>
+              <Button href={site.resume} variant="secondary" external>
+                Resume <ArrowUpRight />
+              </Button>
+            </div>
+          </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: 0.34 }}
-          className="mt-10 flex items-center justify-center gap-4"
-        >
-          <a
-            href="#projects"
-            className="rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/60"
-          >
-            View Projects
-          </a>
-          <a
-            href="#contact"
-            className="rounded-full border border-white/20 px-6 py-3 text-sm font-medium text-foreground transition-colors hover:border-white/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
-          >
-            Get in Touch
-          </a>
-        </motion.div>
+          {/* Collage: real project visuals on colour flashes */}
+          <div className="relative mx-auto w-full max-w-[560px]">
+            <div className="relative hidden aspect-[1/1] lg:block">
+              {confetti.map((c, i) => (
+                <span
+                  key={i}
+                  aria-hidden
+                  className={`${c.cls} grain drift absolute rounded-lg`}
+                  style={{ ...c.style, animationDelay: `${i * 0.9}s` }}
+                />
+              ))}
+              <div
+                className="flash-sunrise grain drift absolute left-[2%] top-[6%] w-[62%] rotate-[-2deg] rounded-[1.75rem] p-4 shadow-[var(--shadow-lift)]"
+              >
+                <div className="relative z-[2]">
+                  <DetectionMock compact />
+                </div>
+              </div>
+              <div
+                className="flash-lagoon grain drift absolute bottom-[2%] right-[0%] w-[62%] rotate-[1.5deg] rounded-[1.75rem] p-4 shadow-[var(--shadow-lift)]"
+                style={{ animationDelay: "1.6s" }}
+              >
+                <div className="relative z-[2]">
+                  <RuntimeMock />
+                </div>
+              </div>
+              <div className="drift absolute right-[6%] top-[14%] z-[3] w-[30%]" style={{ animationDelay: "0.8s" }}>
+                <StatTile value="0.97" label="mAP, multi-label ingredient recognition" />
+              </div>
+            </div>
+
+            {/* Small screens: one tile, no collage */}
+            <div className="flash-sunrise grain rounded-[1.75rem] p-3 shadow-[var(--shadow-lift)] lg:hidden">
+              <div className="relative z-[2]">
+                <DetectionMock compact />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Proof strip */}
+        <div className="relative z-[2] border-t border-foreground/10 bg-white/60 backdrop-blur">
+          <div className="mx-auto grid max-w-6xl grid-cols-2 px-5 sm:px-6 md:grid-cols-4">
+            {proof.map((p, i) => (
+              <a
+                key={p.label}
+                href={p.href}
+                className={`group py-5 pr-4 transition-colors hover:bg-white/50 md:py-6 ${
+                  i % 2 === 1 ? "pl-4 md:pl-6" : "md:pl-6"
+                } ${i > 0 ? "md:border-l md:border-foreground/10" : "md:pl-0"} ${
+                  i === 1 ? "border-l border-foreground/10" : ""
+                } ${i === 3 ? "border-l border-foreground/10" : ""} ${i >= 2 ? "border-t border-foreground/10 md:border-t-0" : ""}`}
+              >
+                <p className="font-display text-3xl font-extrabold tracking-[-0.04em] text-foreground md:text-4xl">
+                  {p.value}
+                </p>
+                <p className="mt-1 text-sm text-muted group-hover:text-foreground">{p.label}</p>
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
-
-      <motion.a
-        href="#about"
-        aria-label="Scroll to About"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.6 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-      >
-        <motion.span
-          animate={reduced ? undefined : { y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="flex h-8 w-5 items-start justify-center rounded-full border border-white/20 p-1.5"
-        >
-          <span className="h-1.5 w-1 rounded-full bg-white/40" />
-        </motion.span>
-      </motion.a>
     </section>
   );
 }

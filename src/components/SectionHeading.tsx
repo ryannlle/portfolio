@@ -1,32 +1,30 @@
 import FadeIn from "./FadeIn";
 
 interface SectionHeadingProps {
+  /** two-digit chapter number, e.g. "01" */
+  index: string;
   label: string;
   title: string;
+  intro?: string;
 }
 
 /**
- * Shared eyebrow + title used by every section, so the page reads as one
- * piece. A faint cool light sits behind the title.
+ * Editorial section opener: a mono chapter marker, a headline that makes a
+ * point (not just a label), and an optional one-line intro.
  */
-export default function SectionHeading({ label, title }: SectionHeadingProps) {
+export default function SectionHeading({ index, label, title, intro }: SectionHeadingProps) {
   return (
     <FadeIn>
-      <div className="relative mb-16">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -left-16 -top-24 h-72 w-72 rounded-full opacity-50 blur-[110px]"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(150,210,255,0.32) 0%, rgba(178,184,255,0.16) 45%, transparent 72%)",
-          }}
-        />
-        <p className="relative mb-4 text-xs font-medium uppercase tracking-[0.22em] text-accent/90">
+      <div className="mb-12 max-w-3xl md:mb-16">
+        <p className="mb-4 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-subtle">
+          <span className="text-foreground">{index}</span>
+          <span aria-hidden className="h-px w-8 bg-line" />
           {label}
         </p>
-        <h2 className="text-chrome relative text-4xl font-semibold tracking-tight md:text-5xl">
+        <h2 className="font-display text-4xl font-bold tracking-[-0.035em] text-foreground md:text-[3.25rem] md:leading-[1.05]">
           {title}
         </h2>
+        {intro && <p className="mt-4 text-lg leading-relaxed text-muted">{intro}</p>}
       </div>
     </FadeIn>
   );

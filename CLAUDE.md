@@ -1,0 +1,79 @@
+# Ryan Le portfolio: working rules
+
+Personal portfolio for Ryan Le (applied ML / data, SDSU, graduating May 2027),
+aimed at big-tech and fintech recruiters. Read this before changing anything.
+
+## Audience and goal
+- A recruiter skims for 30–90 seconds, often on a phone. Within the first
+  screen they must see who Ryan is, what he's aiming for, and proof (numbers).
+- Every project states: problem → system → measurable result, plus "What I did"
+  (Ryan's own contribution, resume-style, with numbers).
+- Facts come from the resume (`public/Ryan-Le-Resume.pdf`) and project repos.
+  Never invent metrics. Anything illustrative must be labelled "Illustrative".
+  Team results are credited as team results; Ryan's role is stated precisely.
+
+## Visual direction (light, editorial, colour flashes)
+Inspired by Netlify / Stripe / Linear / Shield AI, not copied from them.
+- **Base:** white page, `surface` (#f6f7f9) bands between sections, ink text.
+  No dark mode unless asked.
+- **Colour only as "flashes":** the gradient meshes in `globals.css`
+  (`.flash-sunrise|lagoon|orchid|citrus|tide|ember`) with `.grain` on top, plus
+  `.wash` for the hero and contact panels. Use them on art panels, stripes and
+  tiles only, never on text, body backgrounds or headings.
+- **Type:** headlines in the display face (`font-display`, Schibsted Grotesk,
+  700–800, tight tracking ~-0.035em to -0.045em). Body in Geist. Data, dates,
+  tags and eyebrows in Geist Mono (`font-mono`).
+- **Buttons:** pill. One primary (cyan `bg-cta`, ink text) per view;
+  everything else `secondary` (ink outline). Use `components/Button.tsx`.
+- **Cards:** white, `border-line`, `rounded-3xl`, `--shadow-card`; lift on
+  hover. Use `components/Card.tsx`.
+- **Motion explains, never decorates:** fade-in on scroll, detection boxes
+  drawing in, runtime bars growing, slow tile drift. All of it must work
+  under `prefers-reduced-motion` (CSS makes it instant).
+- **Section headings:** mono chapter marker ("01 — Selected work") plus a
+  headline that makes a point, not just a label.
+
+## Avoid (looks AI-generated / "vibe coded")
+Purple-to-indigo gradient text; gradient text on every heading; blurry glow
+orbs and cursor glows; centered-name-plus-tagline heroes; generic taglines
+("at the intersection of…"); three-icon feature grids; emoji icons; bento grids
+for no reason; typewriter role effects; particle/neural-net backgrounds; skill
+percentage bars; pill tags everywhere; motion that doesn't explain anything.
+
+## Accessibility (non-negotiable)
+- WCAG AA contrast. Checked pairs: ink 19.4:1, `muted` 7.4:1, `subtle` 4.8:1
+  (smallest allowed text colour), `accent` 6.0:1 on white; ink on cta 12.4:1.
+  Don't use lighter greys for text.
+- Visible focus rings, skip link, semantic lists/landmarks, alt text,
+  keyboard-operable menus, aria-expanded on toggles.
+- Server and client markup must match: never branch rendered markup on
+  `useReducedMotion()` (that once left the page invisible). Put
+  reduced-motion handling in CSS or in animation props only.
+
+## Architecture
+- Next.js App Router (16), React 19, TypeScript strict, Tailwind CSS v4
+  (tokens in `@theme` in `src/app/globals.css`), Framer Motion for scroll
+  reveals only. Fonts via `next/font`. Static, deployed on Vercel
+  (`main` → production, other branches → preview URLs).
+- **Content is separate from presentation:** all copy and data live in typed
+  modules in `src/content/` (`site`, `projects`, `experience`, `skills`,
+  `certifications`). Components render; they don't hold facts.
+- Server components by default; `"use client"` only where needed (Navbar menu,
+  Projects toggle, FadeIn, Reveal).
+- Shared primitives: `Section`, `SectionHeading`, `Card`, `Button`, `Icons`,
+  `visuals` (DetectionMock, RuntimeMock, StatTile), `Reveal`.
+- Tailwind v4: animation classes used with variants must be declared with
+  `@utility` (see `box-in`, `bar-grow`). Tailwind's `scale-*` uses the
+  `scale` property, not `transform`.
+- No new dependencies without a clear reason.
+
+## Before handing back
+`npm run lint`, `npx tsc --noEmit`, `npm run build`, then check desktop
+(1440px) and mobile (390px) screenshots, with no horizontal overflow and no
+console errors. When previewing locally, kill old `next start`/`next-server`
+processes first or stale CSS will load.
+
+## Git
+Ryan commits as `ryannlle <ryankle71@gmail.com>`, with no Claude co-author
+line and no Claude attribution. Work on a branch; Ryan merges to `main`
+after checking the Vercel preview.
