@@ -13,10 +13,10 @@ function OverviewGroup({
 }) {
   return (
     <div>
-      <h3 className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
+      <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
         <span aria-hidden className={`${dot} h-2 w-2 rounded-full`} />
         {title}
-      </h3>
+      </p>
       <ul className="mt-3 space-y-3">
         {items.map((it) => (
           <li key={it.role}>

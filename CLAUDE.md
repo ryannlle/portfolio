@@ -36,13 +36,21 @@ Inspired by Netlify / Stripe / Linear / Shield AI, not copied from them.
 - **Hero:** Ryan's name is the H1; "I build ML that makes decisions." is the
   subtitle. Right side is the overview card (school, GPA, graduation, current
   and previous roles). No project visuals or stand-alone stats in the hero.
+- **Projects grid:** 2 cards visible, "Show 3 more projects" reveals a row
+  of 3. Keep grid descriptions roughly the same length (~30–45 words) so
+  rows look even; metrics and tags pin to the bottom of each card.
+- **Skimmable numbers:** bullets render through `<Emphasize>`, which bolds
+  metrics (not years, model names or brand names).
 - **Numbers always sit with their project.** Never show a metric (21×, 93%,
   0.97…) without the project it belongs to. Every project card has a metrics row.
 - **Featured projects:** the gradient art panel holds the visual, the pipeline
   and the results grid (white glass cards); the text side holds the
   description, "What I did" and tags.
-- **Cursor glow:** a soft pastel glow (`CursorGlow`, multiply blend) is
-  approved by Ryan; keep it subtle. Nav links get a hover pill plus a
+- **Cursor glow:** a soft gradient glow (`CursorGlow`) that follows the
+  mouse BEHIND the page (z-0; `main` is z-1), so it shows only in open
+  background, the hero/contact wash and translucent `bg-surface/70` bands,
+  never over cards or text. Its colours cross-fade per section (palettes in
+  `CursorGlow.tsx`, registered `@property --glow-*` in globals.css). Nav links get a hover pill plus a
   gradient underline, and the active section is underlined (scroll spy).
 - **About:** static photo (no sticky), large lead sentence, coursework and
   involvement lists.
@@ -66,14 +74,19 @@ percentage bars; pill tags everywhere; motion that doesn't explain anything.
 
 ## Architecture
 - Next.js App Router (16), React 19, TypeScript strict, Tailwind CSS v4
-  (tokens in `@theme` in `src/app/globals.css`), Framer Motion for scroll
-  reveals only. Fonts via `next/font`. Static, deployed on Vercel
+  (tokens in `@theme` in `src/app/globals.css`). No animation library:
+  scroll reveals use `hooks/useInView.ts` (IntersectionObserver) plus CSS
+  (`.fade-in`, `box-in`, `bar-grow`). Fonts via `next/font`. Static, deployed on Vercel
   (`main` → production, other branches → preview URLs).
 - **Content is separate from presentation:** all copy and data live in typed
   modules in `src/content/` (`site`, `projects`, `experience`, `skills`,
   `certifications`). Components render; they don't hold facts.
-- Server components by default; `"use client"` only where needed (Navbar menu,
-  Projects toggle, FadeIn, Reveal).
+- Server components by default; `"use client"` only where needed (Navbar menu
+  and scroll spy, Projects toggle, FadeIn, Reveal, CursorGlow).
+- SEO: canonical URL, Person JSON-LD in `layout.tsx`, generated OG image and
+  favicons (`opengraph-image.tsx`, `icon.tsx`, `apple-icon.tsx`).
+- External links: `target="_blank"` links include `<NewTab />` (screen-reader
+  "opens in a new tab"); `Button` does this automatically when `external`.
 - Shared primitives: `Section`, `SectionHeading`, `Card`, `Button`, `Icons`,
   `visuals` (DetectionMock, RuntimeMock, StatTile), `Reveal`.
 - Tailwind v4: animation classes used with variants must be declared with

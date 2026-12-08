@@ -28,6 +28,7 @@ const siteDescription =
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  alternates: { canonical: "/" },
   title: siteTitle,
   description: siteDescription,
   // favicon + apple-touch icon come from src/app/icon.png and src/app/apple-icon.png
@@ -44,6 +45,16 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
   },
+};
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: site.url,
+  jobTitle: "Applied Machine Learning",
+  alumniOf: { "@type": "CollegeOrUniversity", name: site.school },
+  sameAs: [site.linkedin, site.github],
 };
 
 export const viewport: Viewport = {
@@ -67,6 +78,11 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <script
+          type="application/ld+json"
+          // Person schema so search results can show who this page is about.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        />
         {children}
         <CursorGlow />
       </body>

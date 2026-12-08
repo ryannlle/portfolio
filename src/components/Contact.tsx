@@ -36,10 +36,10 @@ export default function Contact() {
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-6 text-sm text-muted sm:flex-row sm:px-6">
             <p>&copy; {new Date().getFullYear()} {site.name}. Built with Next.js, deployed on Vercel.</p>
             <div className="flex items-center gap-5">
-              <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-foreground">
+              <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" className="hover:text-foreground">
                 <LinkedInIcon className="h-[18px] w-[18px]" />
               </a>
-              <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-foreground">
+              <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" className="hover:text-foreground">
                 <GitHubIcon className="h-[18px] w-[18px]" />
               </a>
             </div>

@@ -124,13 +124,12 @@ export const projects: Project[] = [
     flash: "orchid",
     subtitle: "A Socio-Technical Survey of LLM-Generated Code Risks",
     description:
-      "A 14-page, six-author survey submitted to HICSS 2026 that maps the failure modes of LLM-generated code across 4 dimensions of Socio-Technical Systems theory: inherent model limitations, the human behaviors that trigger them, and the technical and societal consequences that follow. I authored the technical consequences section, covering bugs, API misuse, package hallucination and slopsquatting, insecure code, and performance issues, drawn from peer-reviewed work across ACM, IEEE, USENIX, and AAAI venues.",
+      "A 14-page, six-author survey submitted to HICSS 2026 mapping how LLM-generated code fails across 4 socio-technical dimensions. I authored the technical consequences: bugs, API misuse, package hallucination and slopsquatting, insecure code, and performance.",
     tags: [
       "Technical Writing",
       "LLMs",
       "Socio-Technical Systems",
       "Secure Code",
-      "Research",
     ],
     period: "2026",
     org: "AI4Business, SDSU",
@@ -150,7 +149,7 @@ export const projects: Project[] = [
     flash: "ember",
     subtitle: "Feed-Forward Neural Network Classifier",
     description:
-      "An MLP neural network achieving 0.92 weighted F1-score on 128,224 URLs for 4-class classification, built with a full preprocessing pipeline using Shannon entropy, lexical features, and structural URL analysis.",
+      "An MLP neural network for 4-class URL classification, reaching a 0.92 weighted F1-score on 128,224 URLs. I built the full preprocessing pipeline, engineering Shannon entropy, lexical, and structural features from each URL.",
     tags: ["Python", "Neural Networks", "scikit-learn", "Feature Engineering", "Pandas"],
     period: "Aug — Dec 2025",
     repo: "https://github.com/ryannlle/MaliciousUrlDetection",
@@ -165,7 +164,7 @@ export const projects: Project[] = [
     flash: "citrus",
     subtitle: "SARIMAX Time Series for SWCA",
     description:
-      "Aggregated and cleaned 3.5M+ records of multi-year benefit hours, then maintained a Microsoft Fabric pipeline that runs every combination of employee demographics through isolated SARIMAX models, forecasting a 365-day horizon of vacation and sick-leave hours for 1,800 employees. Delivered as Power BI dashboards to 100+ stakeholders, including the C-suite, for workforce and revenue planning.",
+      "Cleaned 3.5M+ records of multi-year benefit hours, then ran every combination of employee demographics through isolated SARIMAX models in a Microsoft Fabric pipeline to forecast vacation and sick leave a year out. Delivered as Power BI dashboards to 100+ stakeholders, including the C-suite.",
     tags: ["Python", "SARIMAX", "Power BI", "Microsoft Fabric", "Data Pipelines"],
     period: "Jun — Aug 2025",
     org: "SWCA",
@@ -180,7 +179,7 @@ export const projects: Project[] = [
     flash: "tide",
     subtitle: "Computer Vision for SDSU Athletics",
     description:
-      "A YOLOv8 model trained on 2,000 labeled image pairs for player detection and pose estimation, enabling dribble counting and in-game event recognition for SDSU Men’s Basketball.",
+      "A YOLOv8 model trained on 2,000 labeled image pairs for player detection and pose estimation, built for SDSU Men’s Basketball. It powers dribble counting and in-game event recognition from game footage.",
     tags: ["Python", "YOLOv8", "PyTorch", "Computer Vision", "Pose Estimation"],
     period: "Mar — Jul 2025",
     repo: "https://github.com/ryannlle/SDSU_Basketball_AI_Project",
@@ -194,7 +193,7 @@ export const projects: Project[] = [
     flash: "orchid",
     subtitle: "Full-Stack Database & Reporting App",
     description:
-      "An 11-entity relational database with a Flask web application for dynamic reporting, featuring 20+ optimized SQL queries and Jinja2 templates for interactive business insights.",
+      "A full-stack reporting app on an 11-entity relational database: Flask and Jinja2 on the front, 20+ optimized SQL queries underneath, turning rental data into interactive business insights.",
     tags: ["Python", "Flask", "SQL", "SQLite", "ER Modeling"],
     period: "Aug — Dec 2024",
     repo: "https://github.com/ryannlle/ReportingDashboard",

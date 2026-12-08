@@ -4,6 +4,7 @@ import FadeIn from "./FadeIn";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
 import { ArrowUpRight } from "./Icons";
+import { NewTab } from "./Emphasize";
 
 /* One accent per category: a flash swatch plus an AA-contrast text colour. */
 const accents = [
@@ -61,6 +62,7 @@ export default function Skills() {
                     </span>
                   </span>
                   <ArrowUpRight className="h-4 w-4 shrink-0 text-subtle transition-colors group-hover:text-foreground" />
+                  <NewTab />
                 </a>
               </li>
             ))}

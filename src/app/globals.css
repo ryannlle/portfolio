@@ -86,14 +86,46 @@ body {
     linear-gradient(135deg, #ff5f6d, #ff7a59);
 }
 
-/* Soft pastel wash behind the hero and contact panels. */
+/* Cursor glow colours: registered so they can transition between sections. */
+@property --glow-a {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: rgba(255, 154, 213, 0.55);
+}
+@property --glow-b {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: rgba(196, 181, 253, 0.45);
+}
+@property --glow-c {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: rgba(46, 230, 214, 0.3);
+}
+.cursor-glow {
+  background: radial-gradient(
+    circle,
+    var(--glow-a) 0%,
+    var(--glow-b) 38%,
+    var(--glow-c) 60%,
+    transparent 74%
+  );
+  transition:
+    --glow-a 0.9s ease,
+    --glow-b 0.9s ease,
+    --glow-c 0.9s ease,
+    opacity 0.5s ease;
+}
+
+/* Soft pastel wash behind the hero and contact panels. Its base is partly
+   transparent so the cursor glow (behind the page) shows through it. */
 .wash {
   background:
     radial-gradient(45% 60% at 8% 10%, rgba(255, 154, 213, 0.55) 0%, transparent 70%),
     radial-gradient(40% 55% at 45% 0%, rgba(196, 181, 253, 0.5) 0%, transparent 70%),
     radial-gradient(55% 60% at 20% 100%, rgba(46, 230, 214, 0.38) 0%, transparent 70%),
     radial-gradient(45% 60% at 100% 100%, rgba(255, 209, 102, 0.35) 0%, transparent 70%),
-    linear-gradient(180deg, #fdf7fb 0%, #f4f7fd 60%, #effaf9 100%);
+    linear-gradient(180deg, rgba(253, 247, 251, 0.6) 0%, rgba(244, 247, 253, 0.6) 60%, rgba(239, 250, 249, 0.6) 100%);
 }
 
 /* Film grain over gradients so they read as printed, not as flat CSS. */
@@ -111,6 +143,26 @@ body {
   opacity: 0.22;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Scroll fade-in (components/FadeIn.tsx). */
+.fade-in {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--fade-delay, 0s);
+}
+.fade-in[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+@media (scripting: none) {
+  .fade-in {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Gentle drift for hero tiles. Staggered with inline animation-delay. */
@@ -172,6 +224,10 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .fade-in {
+    opacity: 1;
+    transform: none;
   }
   *,
   *::before,

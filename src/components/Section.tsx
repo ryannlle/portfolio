@@ -12,7 +12,7 @@ interface SectionProps {
   id: string;
   children: ReactNode;
   size?: Size;
-  /** light grey band, to separate neighbouring sections */
+  /** light grey band (translucent so the cursor glow shows through) */
   surface?: boolean;
   className?: string;
 }
@@ -28,7 +28,7 @@ export default function Section({
   return (
     <section
       id={id}
-      className={`relative ${padding[size]} ${surface ? "bg-surface" : ""} ${className}`}
+      className={`relative ${padding[size]} ${surface ? "bg-surface/70" : ""} ${className}`}
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">{children}</div>
     </section>

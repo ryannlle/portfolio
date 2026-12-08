@@ -8,9 +8,11 @@ import Section from "./Section";
 import SectionHeading from "./SectionHeading";
 import { ArrowRight, ArrowUpRight, ChevronDown, GitHubIcon } from "./Icons";
 import { DetectionMock, RuntimeMock } from "./visuals";
+import Emphasize, { NewTab } from "./Emphasize";
 
-// Two featured case studies sit above the grid; 4 grid cards show by default.
-const INITIAL_VISIBLE = 4;
+// Two featured case studies, then two cards; "Show more" opens the rest as a
+// row of three.
+const INITIAL_VISIBLE = 2;
 
 function Meta({ project }: { project: Project }) {
   return (
@@ -33,6 +35,7 @@ function Meta({ project }: { project: Project }) {
             >
               {project.org}
               <ArrowUpRight className="h-3 w-3" />
+              <NewTab />
             </a>
           ) : (
             <span>{project.org}</span>
@@ -67,6 +70,7 @@ function RepoLink({ project, label = false }: { project: Project; label?: boolea
     >
       <GitHubIcon className="h-[18px] w-[18px]" />
       {label && <span aria-hidden>Code</span>}
+      <NewTab />
     </a>
   );
 }
@@ -151,7 +155,9 @@ function FeaturedCard({ project, flip }: { project: Project; flip: boolean }) {
                 {project.highlights.map((h) => (
                   <li key={h} className="flex gap-3 leading-relaxed text-muted">
                     <span aria-hidden className={`flash-${project.flash ?? "sunrise"} mt-2 h-2 w-2 shrink-0 rounded-full`} />
-                    <span>{h}</span>
+                    <span>
+                      <Emphasize text={h} />
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -165,7 +171,7 @@ function FeaturedCard({ project, flip }: { project: Project; flip: boolean }) {
   );
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, compact = false }: { project: Project; compact?: boolean }) {
   return (
     <Card>
       <div aria-hidden className={`flash-${project.flash ?? "orchid"} h-1.5 w-full`} />
@@ -174,10 +180,13 @@ function ProjectCard({ project }: { project: Project }) {
           <Meta project={project} />
           <RepoLink project={project} />
         </div>
-        <h3 className="font-display text-xl font-bold tracking-[-0.025em] text-foreground">
-          {project.title}
-        </h3>
-        <p className="mt-1 text-sm font-medium text-accent">{project.subtitle}</p>
+        {/* fixed two-line title/subtitle block keeps descriptions aligned across a row */}
+        <div className={compact ? "min-h-[4.25rem]" : ""}>
+          <h3 className="font-display text-xl font-bold tracking-[-0.025em] text-foreground">
+            {project.title}
+          </h3>
+          <p className="mt-1 text-sm font-medium text-accent">{project.subtitle}</p>
+        </div>
         <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{project.description}</p>
         {project.metrics && (
           <dl className="mt-5 flex flex-wrap divide-x divide-line rounded-xl border border-line">
@@ -209,7 +218,6 @@ function ProjectCard({ project }: { project: Project }) {
 export default function Projects() {
   const [showAll, setShowAll] = useState(false);
   const hiddenCount = projects.length - INITIAL_VISIBLE;
-  const visible = showAll || hiddenCount <= 0 ? projects : projects.slice(0, INITIAL_VISIBLE);
 
   return (
     <Section id="projects" size="lg">
@@ -223,13 +231,23 @@ export default function Projects() {
         ))}
       </div>
 
-      <div id="more-projects" className="mt-6 grid gap-6 md:grid-cols-2">
-        {visible.map((p, i) => (
-          <FadeIn key={p.title} delay={Math.min(i, INITIAL_VISIBLE) * 0.05}>
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
+        {projects.slice(0, INITIAL_VISIBLE).map((p, i) => (
+          <FadeIn key={p.title} delay={i * 0.05} className="h-full">
             <ProjectCard project={p} />
           </FadeIn>
         ))}
       </div>
+
+      {hiddenCount > 0 && (
+        <div id="more-projects" hidden={!showAll} className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {projects.slice(INITIAL_VISIBLE).map((p, i) => (
+            <FadeIn key={p.title} delay={i * 0.05} className="h-full">
+              <ProjectCard project={p} compact />
+            </FadeIn>
+          ))}
+        </div>
+      )}
 
       {hiddenCount > 0 && (
         <div className="mt-10 flex justify-center">
@@ -238,9 +256,9 @@ export default function Projects() {
             onClick={() => setShowAll((v) => !v)}
             aria-expanded={showAll}
             aria-controls="more-projects"
-            className="inline-flex items-center gap-2 rounded-full border border-foreground/80 px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-foreground hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-2 rounded-full border border-foreground/80 bg-white px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-foreground hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
           >
-            {showAll ? "Show less" : `Show ${hiddenCount} more`}
+            {showAll ? "Show less" : `Show ${hiddenCount} more projects`}
             <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-300 ${showAll ? "rotate-180" : ""}`} />
           </button>
         </div>

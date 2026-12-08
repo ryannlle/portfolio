@@ -3,6 +3,7 @@ import FadeIn from "./FadeIn";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
 import { ArrowUpRight } from "./Icons";
+import Emphasize, { NewTab } from "./Emphasize";
 
 export default function Experience() {
   return (
@@ -35,6 +36,7 @@ export default function Experience() {
                   >
                     {exp.company}
                     <ArrowUpRight className="h-3 w-3" />
+                    <NewTab />
                   </a>
                 ) : (
                   <p className="mt-1 text-[15px] font-medium text-accent">{exp.company}</p>
@@ -44,7 +46,9 @@ export default function Experience() {
                     {exp.description.map((item) => (
                       <li key={item} className="flex gap-3 leading-relaxed text-muted">
                         <span aria-hidden className="mt-[11px] h-px w-3 shrink-0 bg-subtle" />
-                        <span>{item}</span>
+                        <span>
+                          <Emphasize text={item} />
+                        </span>
                       </li>
                     ))}
                   </ul>
